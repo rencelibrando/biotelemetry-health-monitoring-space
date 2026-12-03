@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import {
   Activity,
   ArrowRight,
@@ -539,26 +540,29 @@ export function App() {
   }
 
   return (
-    <AppShell
-      page={page}
-      crew={telemetry.crew}
-      activeId={telemetry.activeId}
-      selectCrew={telemetry.setActiveId}
-      crewDemo={telemetry.crewDemo}
-      offline={telemetry.offline}
-      gateway={telemetry.gateway}
-      los={telemetry.los}
-      toggleLos={() => telemetry.setLos(!telemetry.los)}
-      sound={telemetry.sound}
-      toggleSound={() => telemetry.setSound(!telemetry.sound)}
-      contrast={contrast}
-      toggleContrast={() => setContrast(!contrast)}
-    >
-      {telemetry.error && <div role="alert" className="error-box global-message">{telemetry.error}<button onClick={() => telemetry.setError('')} aria-label="Dismiss error">Dismiss</button></div>}
-      {telemetry.notice && <div role="status" className="warning-box">{telemetry.notice}</div>}
-      <Workspace key={telemetry.activeId} telemetry={telemetry} spaceWeather={spaceWeather} page={page} />
-      <DiagnosticsModal result={telemetry.diagnostic} onClose={closeDiagnostic} />
-    </AppShell>
+    <>
+      <AppShell
+        page={page}
+        crew={telemetry.crew}
+        activeId={telemetry.activeId}
+        selectCrew={telemetry.setActiveId}
+        crewDemo={telemetry.crewDemo}
+        offline={telemetry.offline}
+        gateway={telemetry.gateway}
+        los={telemetry.los}
+        toggleLos={() => telemetry.setLos(!telemetry.los)}
+        sound={telemetry.sound}
+        toggleSound={() => telemetry.setSound(!telemetry.sound)}
+        contrast={contrast}
+        toggleContrast={() => setContrast(!contrast)}
+      >
+        {telemetry.error && <div role="alert" className="error-box global-message">{telemetry.error}<button onClick={() => telemetry.setError('')} aria-label="Dismiss error">Dismiss</button></div>}
+        {telemetry.notice && <div role="status" className="warning-box">{telemetry.notice}</div>}
+        <Workspace key={telemetry.activeId} telemetry={telemetry} spaceWeather={spaceWeather} page={page} />
+        <DiagnosticsModal result={telemetry.diagnostic} onClose={closeDiagnostic} />
+      </AppShell>
+      <Analytics />
+    </>
   );
 }
 
